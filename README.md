@@ -1,50 +1,51 @@
 # Génie logiciel — Esquisses StarUML
 
-Dépôt pédagogique privé personnel de Chamsoudine THIENTA.
-Aucun lien avec le projet GGI.
+Dépôt pédagogique personnel public, sans lien avec GGI.
 
-## Accès
+## Accès et confidentialité
 
-Transmettez votre pseudo GitHub à l'enseignant, puis acceptez son invitation.
-Le dépôt est privé, mais tous les collaborateurs invités peuvent consulter les travaux présents dans ce dépôt. Une branche n'est pas un espace confidentiel individuel.
+Aucune invitation nécessaire pour consulter le dépôt et proposer une remise via un fork.
+Tous les fichiers et l'historique sont publics. La suppression ultérieure du dépôt ne supprime pas les copies ou forks déjà créés.
+N'ajoutez aucun mot de passe, numéro de téléphone, adresse, note individuelle ou donnée réelle sensible. Utilisez un identifiant de remise ou votre pseudo GitHub ; communiquez votre identité à l'enseignant en privé si nécessaire.
 
 ## Remise attendue
 
-Dans `remises/nom-prenom/`, déposez :
+Dans `remises/votre-identifiant/`, déposez :
 - `esquisse.mdj` : le projet StarUML modifiable ;
-- `diagrammes.pdf` : l'export lisible de vos diagrammes (ou des images PNG si nécessaire) ;
-- `README.md` : nom et prénom, classe/groupe, titre du projet, brève description et liste des diagrammes remis.
+- `diagrammes.pdf` : un export lisible des diagrammes, ou des images PNG ;
+- `README.md` : titre du projet, courte présentation et liste des diagrammes remis.
 
-Ne déposez aucun mot de passe, donnée réelle sensible ou installateur StarUML.
 Les diagrammes attendus et la date limite seront précisés par l'enseignant.
 
-## Première utilisation
+## Remettre votre travail sans invitation
 
-Remplacez `nom-prenom` par votre identifiant sans espace ni accent. En cas d'homonyme, ajoutez votre pseudo GitHub.
+1. Connectez-vous à votre compte GitHub.
+2. Cliquez sur **Fork** pour créer votre copie du dépôt. Décochez **Copy the main branch only** afin d'inclure la branche `remises-staruml`.
+3. Clonez votre propre fork et créez votre branche (remplacez les identifiants ci-dessous).
 
 ```sh
-git clone https://github.com/dinegamer/genie-logiciel-staruml.git
+git clone https://github.com/VOTRE-PSEUDO/genie-logiciel-staruml.git
 cd genie-logiciel-staruml
-git switch remises-staruml
-git switch -c etudiants/nom-prenom
+git remote add upstream https://github.com/dinegamer/genie-logiciel-staruml.git
+git fetch upstream
+git switch -c etudiants/votre-identifiant upstream/remises-staruml
 ```
 
-Créez ensuite votre dossier `remises/nom-prenom/` et ajoutez-y les fichiers demandés.
+Créez votre dossier `remises/votre-identifiant/` et ajoutez vos fichiers.
 
 ```sh
-git add remises/nom-prenom
+git add remises/votre-identifiant
 git commit -m "Remise de mon esquisse StarUML"
-git push -u origin etudiants/nom-prenom
+git push -u origin etudiants/votre-identifiant
 ```
 
-Sur GitHub, ouvrez une Pull Request :
-- base : `remises-staruml` ;
-- branche proposée : `etudiants/nom-prenom` ;
-- titre : `Esquisse StarUML — Nom Prénom — Classe`.
+Sur GitHub, ouvrez une **Pull Request** :
+- dépôt de destination : `dinegamer/genie-logiciel-staruml` ;
+- branche de base : `remises-staruml` ;
+- dépôt source : votre fork ;
+- branche source : `etudiants/votre-identifiant` ;
+- titre : `Esquisse StarUML — votre-identifiant — titre du projet`.
 
-Pour une correction, faites un nouveau commit sur la même branche et un `git push` : la Pull Request sera actualisée.
+Pour corriger votre remise, faites un nouveau commit sur la même branche et un `git push` : la Pull Request sera actualisée.
 
-## Règles du cours
-
-Ne modifiez pas le travail des autres. N'envoyez rien directement sur `main` ou `remises-staruml` : l'enseignant vérifie puis fusionne les remises. Ne fusionnez pas vous-même les Pull Requests.
-Ces règles sont des consignes pédagogiques ; elles ne constituent pas une protection technique des branches.
+Ne modifiez pas les dossiers des autres. L'enseignant vérifie les travaux et fusionne les Pull Requests. Rendre le dépôt public ne donne pas le droit de pousser directement dans le dépôt de l'enseignant.
